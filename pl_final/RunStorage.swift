@@ -38,34 +38,4 @@ class RunStorage {
 
         return try decoder.decode([Run].self, from: data)
     }
-
-    // func save(runs: [Run]) throws {
-    //     let fileManager = FileManager.default
-
-    //     try fileManager.createDirectory(
-    //         at: fileURL.deletingLastPathComponent(),
-    //         withIntermediateDirectories: true
-    //     )
-
-    //     let encoder = JSONEncoder()
-    //     encoder.dateEncodingStrategy = .iso8601
-    //     encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-
-    //     let data = try encoder.encode(runs)
-
-    //     try data.write(to: fileURL, options: .atomic)
-    // }
-
-    // func load() throws -> [Run] {
-    //     guard FileManager.default.fileExists(atPath: fileURL.path) else {
-    //         return []
-    //     }
-
-    //     let data = try Data(contentsOf: fileURL)
-
-    //     let decoder = JSONDecoder()
-    //     decoder.dateDecodingStrategy = .iso8601
-
-    //     return try decoder.decode([Run].self, from: data)
-    // }
 }
