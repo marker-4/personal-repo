@@ -8,14 +8,14 @@ do {
 
     print("Loaded \(manager.getRuns().count) runs.")
 
-    if let run = Run(
-        distance: 10,
-        duration: 60,
-        date: Date(),
-        notes: "Anotha run"
-    ) {
-        try manager.addRun(run)
-    }
+    // if let run = Run(
+    //     distance: 10,
+    //     duration: 60,
+    //     date: Date(),
+    //     notes: "Anotha run"
+    // ) {
+    //     try manager.addRun(run)
+    // }
 
 } catch {
     print("Persistence error: \(error)")

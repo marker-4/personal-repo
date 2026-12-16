@@ -15,6 +15,7 @@ struct Menu {
             print("2) View running history")
             print("3) Get pace conversions")
             print("4) Get distance suggestion")
+            print("5) Remove a run")
             print("\n================================")
 
             let choice = (readLine() ?? "").lowercased() // convert nil en "" s'il faut + s'occupe des maj/min
@@ -27,6 +28,10 @@ struct Menu {
                 runManager.displayRuns()
             case "3":
                 print(" Getting conversions...")
+            case "4":
+                print("Getting run suggestion...")
+            case "5":
+                removeRun()
             case "quit", "q":
                 print("Closing Running Management Tool.")
                 running = false
@@ -112,7 +117,30 @@ struct Menu {
         }
     }
 
-    mutating func removeRun(at index: Int) {    // appelle avec at, mais utilise index à l'intérieur de la fonction
-        runManager.removeRun(at: index)
+    mutating func removeRun() {    // appelle avec at, mais utilise index à l'intérieur de la fonction
+        print("Removing run...")
+        let curNumRuns = runManager.getRuns().count
+        var ind: Int
+
+        while true {
+            print("What run number would you like to remove? ")
+            let runNumCh = readLine() ?? ""
+            if runNumCh.lowercased() == "q" {
+                print("Action cancelled.")
+                return
+            }
+            guard let runNum = Int(runNumCh), runNum <= curNumRuns else {
+                print("Invalid run number. Please try again!\n")
+                continue
+            }
+            ind = runNum-1
+            break
+        }
+        do {
+            try runManager.removeRun(at: ind)
+            print("Run removed successfully!")
+        } catch {
+            print("Failed to remove run: \(error)")
+        }
     }
 }

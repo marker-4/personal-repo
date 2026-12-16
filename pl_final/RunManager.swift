@@ -47,7 +47,8 @@ struct RunManager {
         }
     }
 
-    mutating func removeRun(at: Int) {
+    mutating func removeRun(at: Int) throws {
         runs.remove(at: at)
+        try saveRuns()
     }
 }
