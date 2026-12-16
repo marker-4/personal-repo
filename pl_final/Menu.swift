@@ -13,26 +13,23 @@ struct Menu {
 
             print("1) Log a run")
             print("2) View running history")
-            print("3) Get pace conversions")
-            print("4) Get distance suggestion")
-            print("5) Remove a run")
+            print("3) Get distance suggestion")
+            print("4) Remove a run")
+            print("5) Quit")
             print("\n================================")
 
             let choice = (readLine() ?? "").lowercased() // convert nil en "" s'il faut + s'occupe des maj/min
             
-
             switch choice {
             case "1":
                 logRun()
             case "2":
                 runManager.displayRuns()
             case "3":
-                print(" Getting conversions...")
+                sugDist()
             case "4":
-                print("Getting run suggestion...")
-            case "5":
                 removeRun()
-            case "quit", "q":
+            case "5", "quit", "q":
                 print("Closing Running Management Tool.")
                 running = false
             default:
@@ -43,11 +40,11 @@ struct Menu {
 
     mutating func logRun() {  
         print("Attempting to add run...")
-        print("\"q\" to cancel at any time!")
+        print("\"q\" to cancel at any time!")  
+        
         print("Enter distance (miles):")        // demande la distance de l'utilisateur
         var distance: Double
-
-        while true {
+        while true {                            // se répète avant de recevoir une réponse valide
             let inp = readLine() ?? ""
             if inp == "q" {
                 print("Cancelled run addition.")
@@ -61,9 +58,9 @@ struct Menu {
             break
         }
 
-        print("Enter time (minutes):")
-        var duration: Double                // demande la durée de l'utilisateur
-        while true {
+        print("Enter time (minutes):")      // demande la durée de l'utilisateur
+        var duration: Double                
+        while true {                        // se répète avant de recevoir une réponse valide
             let inp = readLine() ?? ""
             if inp == "q" {
                 print("Cancelled run addition.")
@@ -79,7 +76,6 @@ struct Menu {
         
         print("Enter date (YYYY-MM-DD):")       // demande la date de l'utilisateur
         var date: Date
-        
         while true {
             let inp = readLine() ?? ""
             if inp == "q" {
@@ -142,5 +138,59 @@ struct Menu {
         } catch {
             print("Failed to remove run: \(error)")
         }
+    }
+
+    func sugDist() {    // donne la distance moyenne qu'il faut faire cette semaine
+        print(" Getting distance suggestion...")
+
+        print("Mileage goal this week:")
+        var goal: Int
+        while true {
+            let inp = readLine() ?? ""
+            guard let g = Int(inp), g > 0, g < 300 else {
+                print("Invalid weekly mileage goal. Please try again!")
+                continue
+            }
+            goal = g
+            break
+        }
+        
+        print("Number of miles ran so far this week:")
+        var done: Int
+        while true {
+            let inp = readLine() ?? ""
+            guard let d = Int(inp), d > 0, d < 300 else {
+                print("Invalid distance ran. Please try again!")
+                continue
+            }
+            done = d
+            break
+        }
+
+        if done >= goal {
+            print("You've already reached your goal this week! Take some time to relax.")
+            return
+        }
+
+        print("Number of runs left this week:")
+        var daysRemaining: Int
+        while true {
+            let inp = readLine() ?? ""
+            guard let dR = Int(inp), dR > -1, dR < 8 else {
+                print("Days remaining must be between 0 and 7. Please try again!")
+                continue
+            }
+            daysRemaining = dR
+            break
+        }
+
+        if daysRemaining == 0 {
+            print("Oops! You have no more left of training this week. Try again next week!")
+            return
+        }
+        
+        let avgRemainingDbl = (Double(goal - done)) / Double(daysRemaining)
+        let avgRemainingStr = String(format: "%.2f", avgRemainingDbl)
+        print("Your run should be: \(avgRemainingStr) miles long!")
     }
 }
