@@ -1,14 +1,28 @@
 import Foundation
 
-struct Run {
-
+struct Run: Identifiable, Codable {
+    var id: UUID = UUID()               // crée un identifiant unique 
     var distance: Double
     var duration: Double
     var date: Date
     var notes: String
 
     var pace: Double {
-    return duration / distance
+        return duration / distance
+    }
+
+    var formattedTime: String {
+        let totalSeconds = Int((duration * 60).rounded())
+
+        let hours = totalSeconds / 3600
+        let minutes = (totalSeconds / 60) % 60
+        let seconds = totalSeconds % 60
+
+        if hours > 0 {
+            return String(format: "%d:%02d:%02d", hours, minutes, seconds)
+        }
+
+        return String(format: "%d:%02d", minutes, seconds)
     }
 
     var formattedPace: String {

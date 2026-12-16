@@ -1,11 +1,20 @@
 import Foundation
 
 struct RunManager {
-    private var runs: [Run] = []
+    private var runs: [Run] = []        // arrée d'activités
+    private let storage = RunStorage()  // donne accès au gestionnaire de stockage
 
-    mutating func addRun(_ run: Run) {
+    mutating func loadRuns() throws {
+        runs = try storage.load()
+    }
+
+    func saveRuns() throws {
+        try storage.save(runs: runs)
+    }
+
+    mutating func addRun(_ run: Run) throws {
         runs.append(run)
-
+        try saveRuns()
     }
 
     func getRuns() -> [Run] {
@@ -23,11 +32,11 @@ struct RunManager {
 
         print("Showing running history...")
         for (i, run) in runs.enumerated() {         // donne accès à l'index et à la valeur
-            print("================================")
+            print("================================\n")
 
             print("Run #\(i + 1)")
             print("Distance: \(run.distance) miles")
-            print("Time: \(run.duration) minutes")
+            print("Time: \(run.formattedTime)")
             print("Pace: \(run.formattedPace)")
             
             formatter.dateStyle = .long
@@ -38,7 +47,7 @@ struct RunManager {
         }
     }
 
-    func removeRun(at: Int) {
+    mutating func removeRun(at: Int) {
         runs.remove(at: at)
     }
 }

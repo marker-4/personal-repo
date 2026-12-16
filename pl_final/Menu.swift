@@ -38,29 +38,59 @@ struct Menu {
 
     mutating func logRun() {  
         print("Attempting to add run...")
-
+        print("\"q\" to cancel at any time!")
         print("Enter distance (miles):")        // demande la distance de l'utilisateur
-        let distInp = readLine() ?? ""
-        guard let distance = Double(distInp) else {
-        print("Invalid distance.")
-        return
+        var distance: Double
+
+        while true {
+            let inp = readLine() ?? ""
+            if inp == "q" {
+                print("Cancelled run addition.")
+                return
+            }
+            guard let val = Double(inp), val < 300, val > 0 else {
+                print("Invalid distance, please try again!")
+                continue
+            }
+            distance = val
+            break
         }
 
-        print("Enter time (minutes):")          // demande la durée de l'utilisateur
-        let durInp = readLine() ?? ""
-        guard let duration = Double(durInp) else {
-            print("Invalid duration.")
-            return
+        print("Enter time (minutes):")
+        var duration: Double                // demande la durée de l'utilisateur
+        while true {
+            let inp = readLine() ?? ""
+            if inp == "q" {
+                print("Cancelled run addition.")
+                return
+            }
+            guard let val = Double(inp), val < 4320, val > 0 else {
+                print("Invalid time, please try again!")
+                continue
+            }
+            duration = val
+            break
         }
-
+        
         print("Enter date (YYYY-MM-DD):")       // demande la date de l'utilisateur
-        let dateInp = readLine() ?? ""
+        var date: Date
+        
+        while true {
+            let inp = readLine() ?? ""
+            if inp == "q" {
+                print("Cancelled run addition.")
+                return
+            }
 
-        let formatter = DateFormatter()   
-        formatter.dateFormat = "yyyy-MM-dd"     // préciser le format de la date
-        guard let date = formatter.date(from: dateInp) else {
-            print("Invalid date.")
-            return
+            let formatter = DateFormatter()   
+            formatter.dateFormat = "yyyy-MM-dd"     // préciser le format de la date
+            guard let val = formatter.date(from: inp) else {
+                print("Invalid date, please try again!")
+                continue
+            }
+
+            date = val
+            break
         }
 
         print("(Optional) Enter notes / title: ")        // demande des notes de l'utilisateur
@@ -73,8 +103,12 @@ struct Menu {
             notes: notes
 
         ) {
-            runManager.addRun(newRun)
-            print("Run added!")
+            do {
+                try runManager.addRun(newRun)
+                print("Run added!")
+            } catch {
+                print("Failed to add run: \(error)")
+            }
         }
     }
 
